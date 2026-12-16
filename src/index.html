@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cueva · compartir archivos</title>
+<meta name="description" content="Compartí archivos al instante entre la compu y el celular, sin cables ni nube.">
+<meta name="theme-color" content="#fbf8f4" id="themeColor">
+<link rel="manifest" href="{{B}}/manifest.webmanifest">
+<link rel="icon" href="{{B}}/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{B}}/icon.svg">
+<script>
+try {
+  if (localStorage.getItem('cueva-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+} catch (e) {}
+</script>
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+
+<!-- ============ icon sprite ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V3.5"/><path d="m6.5 9 5.5-5.5L17.5 9"/><path d="M4 16.5v1.5A2.5 2.5 0 0 0 6.5 20.5h11A2.5 2.5 0 0 0 20 18v-1.5"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1L9 4h6l1.5 2h1A2.5 2.5 0 0 1 20 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.8"/><path d="m16.2 16.2 4.3 4.3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11"/><path d="m7.4 10 4.6 4.6L16.6 10"/><path d="M4.5 19.5h15"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.8h16"/><path d="M9.2 6.8V5.2a1.2 1.2 0 0 1 1.2-1.2h3.2a1.2 1.2 0 0 1 1.2 1.2v1.6"/><path d="m6.2 6.8.9 12a2 2 0 0 0 2 1.9h5.8a2 2 0 0 0 2-1.9l.9-12"/><path d="M10.3 10.6v6.2M13.7 10.6v6.2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 12S6.1 5.6 12 5.6 21.4 12 21.4 12 17.9 18.4 12 18.4 2.6 12 2.6 12z"/><circle cx="12" cy="12" r="2.9"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 13.4a4 4 0 0 0 5.7 0l2.8-2.8a4 4 0 0 0-5.7-5.7l-1.3 1.3"/><path d="M13.4 10.6a4 4 0 0 0-5.7 0l-2.8 2.8a4 4 0 0 0 5.7 5.7l1.3-1.3"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5.2" r="2.4"/><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="18.8" r="2.4"/><path d="m8.2 10.8 7.6-4.3M8.2 13.2l7.6 4.3"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.4v2M12 19.6v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.4 12h2M19.6 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.3A8.6 8.6 0 0 1 9.7 3.4a8.6 8.6 0 1 0 10.9 10.9z"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="6.6" height="6.6" rx="1.4"/><rect x="14.2" y="3.2" width="6.6" height="6.6" rx="1.4"/><rect x="3.2" y="14.2" width="6.6" height="6.6" rx="1.4"/><path d="M14.2 14.2h2.8v2.8h-2.8zM18.6 14.2h2.2M14.2 18.6v2.2M18.6 18.6h2.2v2.2h-2.2z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 6.5h16.4M3.8 12h16.4M3.8 17.5h16.4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.6 4.6L19 6.8"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.8 5.4 8 12l6.8 6.6"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 5.4 16 12l-6.8 6.6"/></symbol>
+  <symbol id="i-chev-d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5.6 9.2 6.4 6.4 6.4-6.4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.2H7.2a2 2 0 0 0-2 2v13.6a2 2 0 0 0 2 2h9.6a2 2 0 0 0 2-2V8z"/><path d="M14 3.2V8h4.8"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.2H7.2a2 2 0 0 0-2 2v13.6a2 2 0 0 0 2 2h9.6a2 2 0 0 0 2-2V8z"/><path d="M14 3.2V8h4.8"/><path d="M8.4 12.6h7.2M8.4 16.2h4.6"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="4.6" width="17.6" height="14.8" rx="2.4"/><circle cx="8.6" cy="9.8" r="1.5"/><path d="m3.6 16.8 4.7-4.4 3.6 3.4 2.9-2.5 5.6 5"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="6" width="13" height="12" rx="2.6"/><path d="m15.6 10.4 5.8-3.3v9.8l-5.8-3.3z"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 17.4V6.4l9.4-2v11"/><circle cx="6.6" cy="18" r="2.6"/><circle cx="16" cy="16" r="2.6"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.8" width="17.6" height="4.8" rx="1.4"/><path d="M5 8.6v9.4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.6"/><path d="M10 12.4h4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11.4" height="11.4" rx="2.2"/><path d="M15.2 6.4V5.2a2 2 0 0 0-2-2H5.6a2 2 0 0 0-2 2v7.6a2 2 0 0 0 2 2h1.2"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 11.4 12.6"/><path d="M18.4 14v4.2a2.2 2.2 0 0 1-2.2 2.2H5.8a2.2 2.2 0 0 1-2.2-2.2V7.8a2.2 2.2 0 0 1 2.2-2.2H10"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4 2.7 17.2A2 2 0 0 0 4.4 20.2h15.2a2 2 0 0 0 1.7-3L13.7 4a2 2 0 0 0-3.4 0z"/><path d="M12 9v4.4M12 16.9h.01"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m7.8 12.4 2.9 2.9 5.5-5.7"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 12a8.4 8.4 0 1 1-2.5-6"/><path d="M20.8 3.4v5.2h-5.2"/></symbol>
+  <symbol id="i-cloud-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M7.6 18.4h9.2a3.8 3.8 0 0 0 .8-7.5 5.6 5.6 0 0 0-1.5-3.6"/><path d="M9.4 5.9A5.6 5.6 0 0 0 6.4 10.9 3.8 3.8 0 0 0 6.8 18.4"/></symbol>
+</svg>
+
+<a class="skip" href="#filesTitle">Saltar a los archivos</a>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 512 512"><rect width="512" height="512" rx="72" fill="#141110"/><path d="M256 96c-88 0-160 72-160 160v176c0 13 11 24 24 24h88V272c0-26 22-48 48-48s48 22 48 48v184h88c13 0 24-11 24-24V256c0-88-72-160-160-160z" fill="#d98ab6"/><circle cx="256" cy="56" r="16" fill="#fbf8f4" opacity=".85"/></svg>
+      </span>
+      <span class="brand-name">Cueva</span>
+      <span class="brand-dot" aria-hidden="true">/</span>
+      <span class="meta" id="count" aria-live="off">cargando…</span>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="netBtn" hidden title="Sin conexión · reintentar" aria-label="Sin conexión. Reintentar">
+        <svg class="i" aria-hidden="true"><use href="#i-cloud-off"/></svg>
+      </button>
+      <button class="icon-btn" id="themeBtn" title="Cambiar tema" aria-label="Cambiar tema claro u oscuro">
+        <svg class="i" aria-hidden="true"><use href="#i-moon" id="themeIcon"/></svg>
+      </button>
+      <button class="icon-btn" id="qrBtn" title="Conectar otro dispositivo" aria-label="Conectar otro dispositivo">
+        <svg class="i" aria-hidden="true"><use href="#i-qr"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+  <section class="hero" aria-labelledby="heroTitle">
+    <h1 id="heroTitle">Pasá archivos del celu a la compu <span class="hl">al instante</span></h1>
+    <p class="lede">Sin cables, sin nube, sin apps. Arrastrá, pegá o elegí archivos y aparecen acá enseguida, por tu red o tu Tailscale.</p>
+
+    <div class="drop" id="drop">
+      <span class="drop-ico" aria-hidden="true">
+        <svg class="i"><use href="#i-upload"/></svg>
+      </span>
+      <div>
+        <p class="drop-title">Soltá archivos acá</p>
+        <p class="drop-sub">Fotos, videos, PDF, audio o cualquier archivo</p>
+      </div>
+      <div class="drop-actions">
+        <button type="button" class="btn primary" id="pickBtn">
+          <svg class="i" aria-hidden="true"><use href="#i-upload"/></svg> Subir archivos
+        </button>
+        <button type="button" class="btn" id="camBtn">
+          <svg class="i" aria-hidden="true"><use href="#i-camera"/></svg> Sacar foto
+        </button>
+      </div>
+      <input type="file" id="fileAny" multiple hidden>
+      <input type="file" id="fileCam" accept="image/*" capture="environment" hidden>
+    </div>
+
+    <div class="queue" id="queue" role="list" aria-label="Subidas en curso" aria-live="polite"></div>
+  </section>
+
+  <section class="files" id="files" aria-labelledby="filesTitle">
+    <div class="files-head">
+      <h2 id="filesTitle" tabindex="-1">Archivos</h2>
+      <span class="hint" id="filesHint"></span>
+    </div>
+
+    <div class="toolbar" role="search">
+      <div class="search">
+        <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="q" type="search" placeholder="Buscar por nombre…" autocomplete="off" spellcheck="false" autocapitalize="none" enterkeyhint="search" aria-label="Buscar archivos por nombre">
+        <kbd aria-hidden="true">/</kbd>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por tipo">
+        <button class="chip" data-kind="all" aria-pressed="true">Todos <span class="chip-n"></span></button>
+        <button class="chip" data-kind="image" aria-pressed="false">Imágenes <span class="chip-n"></span></button>
+        <button class="chip" data-kind="video" aria-pressed="false">Videos <span class="chip-n"></span></button>
+        <button class="chip" data-kind="doc" aria-pressed="false">Docs <span class="chip-n"></span></button>
+        <button class="chip" data-kind="audio" aria-pressed="false">Audio <span class="chip-n"></span></button>
+        <button class="chip" data-kind="archive" aria-pressed="false">Comprimidos <span class="chip-n"></span></button>
+        <button class="chip" data-kind="file" aria-pressed="false">Archivos <span class="chip-n"></span></button>
+      </div>
+    </div>
+
+    <div class="view-row">
+      <label class="sort" for="sort">
+        Orden
+        <span class="select-wrap">
+          <select id="sort" aria-label="Ordenar archivos">
+            <option value="recent">Más recientes</option>
+            <option value="old">Más antiguos</option>
+            <option value="name">Nombre A–Z</option>
+            <option value="size">Tamaño</option>
+          </select>
+          <svg class="i" aria-hidden="true"><use href="#i-chev-d"/></svg>
+        </span>
+      </label>
+      <button class="btn sm" id="selBtn" aria-pressed="false">
+        <svg class="i" aria-hidden="true"><use href="#i-check-circle"/></svg> <span class="lbl">Seleccionar</span>
+      </button>
+      <button class="btn sm" id="zipAll" type="button">
+        <svg class="i" aria-hidden="true"><use href="#i-download"/></svg> <span class="lbl">Descargar todo</span>
+      </button>
+      <div class="seg" role="group" aria-label="Vista">
+        <button id="viewGrid" aria-pressed="true" title="Grilla" aria-label="Vista de grilla"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg></button>
+        <button id="viewList" aria-pressed="false" title="Lista" aria-label="Vista de lista"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid" role="list" aria-label="Archivos compartidos">
+      <div class="sk"><div class="sk-thumb"></div><div class="sk-line"></div><div class="sk-line short"></div></div>
+      <div class="sk"><div class="sk-thumb"></div><div class="sk-line"></div><div class="sk-line short"></div></div>
+      <div class="sk"><div class="sk-thumb"></div><div class="sk-line"></div><div class="sk-line short"></div></div>
+      <div class="sk"><div class="sk-thumb"></div><div class="sk-line"></div><div class="sk-line short"></div></div>
+    </div>
+
+    <div class="empty" id="emptyState" hidden>
+      <span class="empty-ico"><svg class="i big" aria-hidden="true"><use href="#i-file"/></svg></span>
+      <p class="empty-title" id="emptyTitle">Todavía no hay archivos</p>
+      <p class="empty-body" id="emptyBody">Subí tu primera foto o archivo con los botones de arriba, arrastralo a la ventana o pegalo con Ctrl+V.</p>
+      <button class="btn primary" id="emptyAction" hidden>Subir archivos</button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <ul>
+      <li><kbd>/</kbd> buscar</li>
+      <li><kbd>Ctrl</kbd>+<kbd>V</kbd> pegar</li>
+      <li><kbd>←</kbd><kbd>→</kbd> navegar</li>
+      <li><kbd>Esc</kbd> cerrar</li>
+    </ul>
+    <span>Cueva · tu red, tus archivos</span>
+  </footer>
+</main>
+</div>
+
+<!-- bulk actions -->
+<div class="bulk" id="bulk" hidden role="region" aria-label="Acciones de selección">
+  <span class="bulk-count" id="bulkCount" aria-live="polite">0 archivos</span>
+  <span class="bulk-sep" aria-hidden="true"></span>
+  <button class="icon-btn" id="bulkAll" title="Seleccionar todo" aria-label="Seleccionar todo">
+    <svg class="i" aria-hidden="true"><use href="#i-check-circle"/></svg>
+  </button>
+  <button class="btn sm primary" id="bulkZip" disabled>
+    <svg class="i" aria-hidden="true"><use href="#i-download"/></svg> <span class="lbl keep">ZIP</span>
+  </button>
+  <button class="btn sm danger" id="bulkDel" disabled>
+    <svg class="i" aria-hidden="true"><use href="#i-trash"/></svg> <span class="lbl">Eliminar</span>
+  </button>
+  <span class="bulk-sep sep2" aria-hidden="true"></span>
+  <button class="icon-btn" id="bulkCancel" title="Cancelar selección" aria-label="Cancelar selección">
+    <svg class="i" aria-hidden="true"><use href="#i-x"/></svg>
+  </button>
+</div>
+
+<!-- viewer -->
+<dialog id="viewer" class="viewer" aria-labelledby="vTitle" tabindex="-1">
+  <div class="v-head">
+    <div class="v-info">
+      <h2 class="v-title" id="vTitle">archivo</h2>
+      <p class="v-meta" id="vMeta"></p>
+    </div>
+    <div class="v-actions">
+      <button class="icon-btn" id="vCopy" title="Copiar enlace" aria-label="Copiar enlace del archivo">
+        <svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>
+      </button>
+      <a class="icon-btn" id="vOpen" target="_blank" rel="noopener" title="Abrir en pestaña nueva" aria-label="Abrir en pestaña nueva">
+        <svg class="i" aria-hidden="true"><use href="#i-external"/></svg>
+      </a>
+      <a class="btn sm primary" id="vDl" download>
+        <svg class="i" aria-hidden="true"><use href="#i-download"/></svg> <span class="lbl">Descargar</span>
+      </a>
+      <button class="icon-btn solid" id="vClose" title="Cerrar" aria-label="Cerrar vista previa">
+        <svg class="i" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="v-body">
+    <button class="nav-btn prev" id="vPrev" aria-label="Archivo anterior">
+      <svg class="i" aria-hidden="true"><use href="#i-chev-l"/></svg>
+    </button>
+    <div class="v-media" id="vMedia"></div>
+    <button class="nav-btn next" id="vNext" aria-label="Archivo siguiente">
+      <svg class="i" aria-hidden="true"><use href="#i-chev-r"/></svg>
+    </button>
+  </div>
+  <div class="v-foot">
+    <button class="fnav" id="vPrevM" aria-label="Archivo anterior">
+      <svg class="i" aria-hidden="true"><use href="#i-chev-l"/></svg>
+    </button>
+    <span id="vCount"></span>
+    <button class="fnav" id="vNextM" aria-label="Archivo siguiente">
+      <svg class="i" aria-hidden="true"><use href="#i-chev-r"/></svg>
+    </button>
+    <span class="spacer"></span>
+    <span id="vHint">Clic en la imagen para ampliar</span>
+    <button class="icon-btn" id="vCopyM" title="Copiar enlace" aria-label="Copiar enlace del archivo">
+      <svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>
+    </button>
+    <a class="icon-btn" id="vOpenM" target="_blank" rel="noopener" title="Abrir en pestaña nueva" aria-label="Abrir en pestaña nueva">
+      <svg class="i" aria-hidden="true"><use href="#i-external"/></svg>
+    </a>
+  </div>
+</dialog>
+
+<!-- confirm -->
+<dialog id="confirm" class="sheet" aria-labelledby="confirmTitle">
+  <form method="dialog" class="sheet-in">
+    <h2 id="confirmTitle">¿Eliminar archivo?</h2>
+    <p id="confirmBody">Se va a borrar del servidor y no se puede recuperar.</p>
+    <div class="sheet-actions">
+      <button value="cancel" class="btn" id="confirmCancel" autofocus>Cancelar</button>
+      <button value="ok" class="btn danger-solid" id="confirmOk">Eliminar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- qr -->
+<dialog id="qrDlg" class="qr-sheet" aria-labelledby="qrTitle">
+  <form method="dialog" class="qr-in">
+    <div class="qr-head">
+      <h2 id="qrTitle">Conectar otro dispositivo</h2>
+      <button value="close" class="icon-btn solid" aria-label="Cerrar">
+        <svg class="i" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="qr-card"><img id="qrImg" alt="Código QR con la dirección de Cueva" width="250" height="250"></div>
+    <p class="hint" style="margin:0">Escaneá con la cámara del celular</p>
+    <p class="qr-url" id="qrUrl"></p>
+    <div class="qr-actions">
+      <button type="button" class="btn" id="qrCopy"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> Copiar</button>
+      <button type="button" class="btn primary" id="qrShare"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg> Compartir</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="drop-overlay" id="dropOverlay" hidden aria-hidden="true">
+  <div class="drop-overlay-in">
+    <svg class="i" aria-hidden="true"><use href="#i-upload"/></svg>
+    <span>Soltá para compartir</span>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<noscript>
+  <div class="wrap"><p style="padding:24px 0">Cueva necesita JavaScript para funcionar. Igual podés bajar los archivos desde <code>{{B}}/api/zip?all=1</code>.</p></div>
+</noscript>
+
+<script>
+{{JS}}
+</script>
+</body>
+</html>

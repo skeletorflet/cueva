@@ -1,0 +1,27 @@
+services:
+  cueva:
+    build: .
+    image: cueva:1
+    container_name: cueva
+    restart: unless-stopped
+    # solo loopback: entra por Tailscale Funnel, no queda expuesto en la LAN
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      PORT: "8080"
+      NO_OPEN: "1"
+      TTL_DAYS: "7"            # los archivos se borran solos a los 7 días
+      CACHE_SECONDS: "604800"  # 7 días (tope duro del binario: 604800)
+      # reemplazá por tu hostname real de funnel (tailscale funnel status)
+      PUBLIC_URL: "https://cueva.CAMBIAR.ts.net"
+    volumes:
+      - ./compartidos:/app/compartidos
+    # si el dueño del bind mount no es uid 10001, el contenedor corre con el
+    # dueño del host; para no-root: chown -R 10001:10001 compartidos y descomentá:
+    # user: "10001:10001"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/ >/dev/null || exit 1"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

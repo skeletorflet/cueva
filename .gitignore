@@ -1,0 +1,7 @@
+target/
+compartidos/
+*.log
+cueva-run.log
+cueva-run.err.log
+.smoke-work/
+*.key
